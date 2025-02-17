@@ -1,3 +1,6 @@
 
 # ignore vim plugins 
 vim/.vim/plugged/*
+vim/.vim/autoload/*
+vim/.vim/bundle/*
+.netrwhist

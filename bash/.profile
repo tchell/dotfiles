@@ -26,6 +26,13 @@ if [ -d "$HOME/.local/bin" ] ; then
     PATH="$HOME/.local/bin:$PATH"
 fi
 
+# Turn off main if plugged into external monitor
+DOCKED=$(xrandr | grep -E -e "^DP-.* connected")
+if [ -n "$DOCKED" ]; then
+    local laptop_display=$(xrandr | grep eDP | cut -d " " -f1)
+    xrandr --output $laptop_display --off
+fi
+
 # include flutter
 if [ -d "$HOME/tools/flutter/bin" ]; then
     PATH="$HOME/tools/flutter/bin:$PATH"
@@ -47,3 +54,15 @@ fi
 if [ -d "$HOME/dev/496-cmput/gogui/bin" ]; then
         PATH="$HOME/dev/496-cmput/gogui/bin:$PATH"
 fi
+
+# include algs4 jar
+if [ -d "$HOME/doc/algs4/" ]; then
+    export CLASSPATH=$CLASSPATH:~/doc/algs4/algs4.jar
+fi
+
+# include pyenv
+#export PATH="/home/tan/.pyenv/bin:$PATH"
+#eval "$(pyenv init -)"
+#eval "$(pyenv virtualenv-init -)"
+
+source "$HOME/.cargo/env"

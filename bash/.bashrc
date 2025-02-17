@@ -12,7 +12,8 @@ esac
 
 # don't put duplicate lines or lines starting with space in the history.
 # See bash(1) for more options
-HISTCONTROL=ignoreboth
+#HISTCONTROL=ignoreboth
+HISTCONTROL=ignoredups:erasedups
 
 # append to the history file, don't overwrite it
 shopt -s histappend
@@ -137,6 +138,23 @@ if [ $? -eq 0 ]; then
     source $venvwrap
 fi
 
-export PATH="/home/tan/.pyenv/bin:$PATH"
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# Include pyenv
+export PATH="$PATH:/home/tan/.pyenv/bin"
+export PATH="$PATH:/home/tan/.pyenv/shims"
 eval "$(pyenv init -)"
-eval "$(pyenv virtualenv-init -)"
+#eval "$(pyenv virtualenv-init -)"
+# Allow pyenv to find bz2
+#export LDFLAGS="-L/usr/local/opt/zlib/lib -L/usr/local/opt/bzip2/lib"
+#export CPPFLAGS="-I/usr/local/opt/zlib/include -I/usr/local/opt/bzip2/include"
+
+# Include mssql tools
+export PATH="$PATH:/opt/mssql-tools18/bin"
+
+source "$HOME/.cargo/env"
+
+eval "$(direnv hook bash)"

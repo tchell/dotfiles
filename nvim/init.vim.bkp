@@ -1,0 +1,22 @@
+"set runtimepath^=~/.vim runtimepath+=~/.vim/after
+"let &packpath = &runtimepath
+"source ~/.vimrc
+"
+"vim.gmapleader = ' '
+
+
+
+set tabstop=4
+set softtabstop=4
+set shiftwidth=4
+set expandtab " insert spaces as tabs
+set autoindent
+set fileformat=unix
+set listchars=tab:>-,trail:-
+filetype plugin indent on
+
+set number " Show line numbers
+
+set showmatch " Highlight matching braces, parentheses, etc
+
+set hlsearch " Highlight matches

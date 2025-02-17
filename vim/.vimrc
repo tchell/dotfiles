@@ -9,8 +9,6 @@ call vundle#begin()
 " let Vundle manage itself
 Plugin 'VundleVim/Vundle.vim'
 
-Plugin 'Valloric/YouCompleteMe'
-
 call vundle#end()
 "Plugins installed with Vundle
 "
@@ -32,11 +30,18 @@ Plug 'https://github.com/nanotech/jellybeans.vim.git'
 " vim-javascript
 Plug 'https://github.com/pangloss/vim-javascript.git'
 
-" Zeal Vim extension
-Plug 'KabbAmine/zeavim.vim'
+" vim-prettier
+Plug 'prettier/vim-prettier', {
+  \ 'do': 'yarn install',
+  \ 'for': ['javascript', 'typescript', 'css', 'less', 'scss', 'json', 'graphql', 'markdown', 'vue', 'yaml', 'html'] }
+
+" Svelete syntax highlighting
+Plug 'leafOfTree/vim-svelte-plugin'
 
 " vim-latex
 Plug 'https://github.com/vim-latex/vim-latex.git'
+
+Plug 'rust-lang/rust.vim'
 
 call plug#end()
 
@@ -69,7 +74,14 @@ filetype indent plugin on	" load file-type specific indents
 
 let g:tex_flavor='latex'
 
-set number	" Show line numbers
+" Show line numbers
+"set number
+set relativenumber
+
+set mouse=a
+
+" set mode
+set showmode
 
 "set cursorline	" highlight the line selected
 

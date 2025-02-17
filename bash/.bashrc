@@ -26,6 +26,15 @@ HISTFILESIZE=2000
 # update the values of LINES and COLUMNS.
 shopt -s checkwinsize
 
+# Ensure natural scrolling is always turned on
+xinput set-prop "DELL0923:00 04F3:30E3 Touchpad" "libinput Natural Scrolling Enabled" 1
+
+# Ensure tap to click is on
+xinput set-prop "DELL0923:00 04F3:30E3 Touchpad" "libinput Tapping Enabled" 1
+
+# Set the main laptop display variable for use in other settings
+SCREEN=$(xrandr -q | grep 'eDP' | head -n 1 | cut -d ' ' -f1)
+
 # If set, the pattern "**" used in a pathname expansion context will
 # match all files and zero or more directories and subdirectories.
 #shopt -s globstar
